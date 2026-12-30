@@ -1,0 +1,108 @@
+{
+ "label": "qwen_mem",
+ "idle_gb": 13.872,
+ "rows": [
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 10,
+   "s": 0.5,
+   "peak_gb": 13.872
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 2.1,
+   "peak_gb": 15.788
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 16,
+   "s": 0.4,
+   "peak_gb": 15.642
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 1.5,
+   "peak_gb": 15.646
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 213,
+   "s": 4.2,
+   "peak_gb": 15.646
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 91,
+   "ok": true,
+   "answer": "2909",
+   "error": null,
+   "s": 0.8,
+   "peak_gb": 15.646
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 209,
+   "s": 5.7,
+   "peak_gb": 15.646
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 86,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 0.7,
+   "peak_gb": 15.771
+  },
+  {
+   "mode": "mem_write",
+   "D": 131072,
+   "llm_calls": 885,
+   "s": 511.1,
+   "peak_gb": 15.771
+  },
+  {
+   "mode": "mem",
+   "D": 131072,
+   "prompt_tokens": 79,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 0.8,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "mem_write",
+   "D": 131072,
+   "llm_calls": 879,
+   "s": 26.4,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "mem",
+   "D": 131072,
+   "prompt_tokens": 79,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 0.6,
+   "peak_gb": 15.256
+  }
+ ]
+}

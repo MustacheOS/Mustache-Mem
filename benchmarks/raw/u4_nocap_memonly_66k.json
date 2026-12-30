@@ -1,0 +1,40 @@
+{
+ "label": "u4_mem66k",
+ "idle_gb": 14.462,
+ "rows": [
+  {
+   "mode": "mem_write",
+   "D": 65536,
+   "llm_calls": 409,
+   "s": 244.9,
+   "peak_gb": 14.71
+  },
+  {
+   "mode": "mem",
+   "D": 65536,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 0.6,
+   "peak_gb": 14.698
+  },
+  {
+   "mode": "mem_write",
+   "D": 65536,
+   "llm_calls": 408,
+   "s": 2.4,
+   "peak_gb": 14.711
+  },
+  {
+   "mode": "mem",
+   "D": 65536,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 14.698
+  }
+ ]
+}

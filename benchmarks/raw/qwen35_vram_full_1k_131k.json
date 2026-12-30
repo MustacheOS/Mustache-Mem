@@ -1,0 +1,66 @@
+{
+ "label": "qwen_full",
+ "idle_gb": 15.256,
+ "rows": [
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 4.5,
+   "peak_gb": 15.365
+  },
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 3.6,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": true,
+   "answer": "2909",
+   "error": null,
+   "s": 90.3,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 78.0,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "full",
+   "D": 131072,
+   "prompt_tokens": 131607,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 854.6,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "full",
+   "D": 131072,
+   "prompt_tokens": 131607,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 768.6,
+   "peak_gb": 15.365
+  }
+ ]
+}

@@ -109,26 +109,35 @@ Full results, method and limits: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 | Test | Gemma 4 26B MoE, INT4 | Qwen4 35B BITCOS | Gemma 4 E2B |
 |---|---|---|---|
 | Changed fact (Update) | 20 / 20 / 20 / 20 | 20 / 20 / 20 / 20 | 20 / 20 / 19 / 19 |
-| Question with new words | 20 / 19 / 20 / 20 | [ADD] | 19 / 18 / 19 / 17 |
-| Indirect question | 15 / 14 / 15 / 13 | [ADD] | 13 / 13 / 14 / 14 |
+| Question with new words | 20 / 19 / 20 / 20 | 20 / 19 / 20 / 20 | 19 / 18 / 19 / 18 |
+| Indirect question | 15 / 14 / 15 / 13 | 16 / 18 / 18 / 18 | 13 / 13 / 14 / 14 |
 | False hits (fact not stored; best is 0) | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
 
-With Gemma 26B, all the misses were "no answer". There were no wrong values. The small E2B model gave some wrong values. Indirect questions are the weak point.
+With Gemma 26B and Qwen4 35B, all the misses were "no answer". There were no wrong values. The small E2B model gave some wrong values. Indirect questions are the weak point.
 
 **VRAM and time.** Gemma 4 26B MoE, INT4, on one Intel Arc A770 (16 GB), with 1 or 2 questions for each length:
 
 | Text length | Full history in the prompt | With mustache-mem |
 |---|---|---|
 | 33k tokens | 15.7 to 15.8 GiB, 43 to 61 s | 14.6 GiB, 0.3 s |
-| 66k tokens | 15.8 GiB, 168 s | not measured |
+| 66k tokens | 15.8 GiB, 168 s | 14.7 GiB, 0.3 to 0.6 s |
 | 99k tokens | out of memory | 14.7 GiB, 0.5 to 0.6 s |
 | 132k tokens | out of memory | 14.7 GiB, 0.3 s |
 
 The time with mustache-mem is the time of the final check by the model. It does not include the write. The model must read each new text one time to write its facts. That took about 0.5 s for each piece of text with a number in it.
 
-**1 million tokens.** [PLACEHOLDER: the result of the 1M needle test with Qwen4 35B comes here.]
+**1 million tokens.** We did one test with Qwen4 35B BITCOS on the same card. The text had a code at the start and a new code in the middle. The model gave the correct, new code.
 
-**Read time on the CPU.** The median was 0.27 ms, and the 95th percentile was 0.34 ms, with the small stores of the test (not more than about 210 facts). The search examines all facts, so the time increases with the number of facts.
+| | Full history in the prompt | With mustache-mem |
+|---|---|---|
+| Time for each question | about 39 minutes (calculated from the measured read speed) | 5.0 s |
+| Speed of the answer | 74.5 tokens/s | 114.5 tokens/s |
+| VRAM | 13.6 GB | 14.3 GiB |
+| Write, one time | none | 79 minutes |
+
+The full-history data are from an earlier run with a different passkey text and different engine settings. For this model, mustache-mem does not decrease the VRAM.
+
+**Read time on the CPU.** The median was 0.27 ms, and the 95th percentile was 0.34 ms, with the small stores of the test (not more than about 210 facts). The search examines all facts, so the time increases with the number of facts. In the 1M test (522 facts), one read took 3.0 s, on a computer with almost no free RAM. We must measure this again.
 
 ## Limits
 
