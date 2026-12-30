@@ -1,0 +1,159 @@
+# mustache-mem
+
+**Memory for any language model. It runs on the CPU, uses no VRAM and needs no training.**
+
+mustache-mem keeps facts in one SQLite file on your computer. Your model or agent writes a fact one time. Later, it asks for the fact and gets a maximum of 3 short candidates, not the full history. If no stored fact is a good match, mustache-mem returns nothing.
+
+- **One file.** The memory stays after a restart, and after you change the model.
+- **Three commands and three MCP tools.** Use it from a shell, a script, or an MCP client.
+- **Clean updates.** A new value for a known fact replaces the old value. Reads do not return replaced values.
+- **It can say no.** Three gates stop a weak match.
+
+mustache-mem is **source-available**. Noncommercial use is free. You must have our permission to sell it. See [License](#license).
+
+A project of [MustacheOS](https://www.mustacheos.com).
+
+## Install
+
+You must have Python 3.10 or later.
+
+```
+pip install git+https://github.com/[MUSTACHEOS-ACCOUNT]/mustache-mem
+```
+
+On the first read or write, mustache-mem downloads the embedding model `minishlab/blink-8M` (about 30 MB) from Hugging Face. After that, it uses the local copy.
+
+## Use the command line
+
+```
+mustache-mem set "Orion deploy region" eu-west-1 --aliases "Orion cloud region,Orion hosting region"
+mustache-mem get "Where does Orion run?" --keys "Orion cloud region"
+mustache-mem get "Orion deploy region" --json
+mustache-mem forget "Orion deploy region"
+```
+
+| Command | Result | Exit code |
+|---|---|---|
+| `set KEY VALUE [--aliases A,B,C] [--text T]` | JSON: `fact_id`, `replaced`, `how` | 0. The code is 2 if the key or value is not usable |
+| `get QUERY [--keys K1,K2] [--top-k 3] [--json]` | One line for each candidate, or `(no memory)` | 0 if there is a candidate. 1 if there is none |
+| `forget KEY_OR_FACT_ID` | `forgotten` or `not found` | 0. The code is 1 if the fact is not found |
+| `mcp` | Starts the MCP server | 0 |
+
+The default memory file is `~/.mustache_mem.db`. To use a different file, set `--db` before the command, or set the environment variable `MUSTACHE_MEM_DB`.
+
+## Use it with an MCP client
+
+Claude Code:
+
+```
+claude mcp add mustache-mem -- mustache-mem mcp
+```
+
+Claude Desktop, Cursor and other clients that use an `mcpServers` file:
+
+```json
+{
+  "mcpServers": {
+    "mustache-mem": {
+      "command": "mustache-mem",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+| Tool | Arguments | Result |
+|---|---|---|
+| `remember` | `key`, `value`, `aliases` (optional), `text` (optional) | `fact_id`, `replaced`, `how` |
+| `recall` | `query`, `keys` (optional), `top_k` (optional, 1 to 10) | `status` (`hit` or `abstain`), `path`, `candidates` |
+| `forget` | `key_or_fact_id` | `forgotten` (true or false) |
+
+### Instructions for your agent
+
+Put this text in your `AGENTS.md`, `CLAUDE.md` or system prompt:
+
+```
+You have a memory with 3 tools: remember, recall and forget.
+- When the user gives a fact that you will need later, call remember. Make the key from the owner and the
+  attribute ("Orion deploy region"). Give 3 to 5 aliases of 2 to 4 words.
+- Before you say that you do not know a fact, call recall. Give the question and 3 to 5 candidate keys.
+- Read the candidates. Use a value only if its key answers the question. If no key does, say that you do not know.
+- When a fact changes, call remember with the same key. The new value replaces the old value.
+```
+
+## Use it from Python
+
+```python
+from mustache_mem import Memory
+
+with Memory("memory.db") as m:
+    m.set("Orion deploy region", "eu-west-1", ["Orion cloud region"])
+    r = m.get("Where does Orion run?", ["Orion cloud region"])
+    print(r["status"], r["candidates"])
+```
+
+## How it works
+
+1. **Write.** Each fact has one key, one value and some aliases. mustache-mem changes each key to a standard form, so that the word order is not important. It does not use general aliases such as "code" or "server".
+2. **Update.** If the key or an alias is known, the new value replaces the old value. mustache-mem also finds an update with a different key, if exactly one old fact agrees. Different attributes of one owner stay apart.
+3. **Fast read.** mustache-mem first finds the candidate keys in a table. If a key agrees, it returns that fact.
+4. **Search.** If no key agrees, it uses static embeddings and BM25 word search together. Then 3 gates examine the result: common words, minimum similarity, and the difference between the best two facts. If one gate fails, it returns nothing.
+5. **Check.** Your model reads the candidates and selects the answer, or none. **This step is necessary.** Without it, our tests had some wrong values and some false hits.
+
+## Test results
+
+Full results, method and limits: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
+
+**Recall.** Each cell is the number of correct answers out of 20, at 1k / 4k / 16k / 32k tokens of text. The main model checked the candidates.
+
+| Test | Gemma 4 26B MoE, INT4 | Qwen4 35B BITCOS | Gemma 4 E2B |
+|---|---|---|---|
+| Changed fact (Update) | 20 / 20 / 20 / 20 | 20 / 20 / 20 / 20 | 20 / 20 / 19 / 19 |
+| Question with new words | 20 / 19 / 20 / 20 | [ADD] | 19 / 18 / 19 / 17 |
+| Indirect question | 15 / 14 / 15 / 13 | [ADD] | 13 / 13 / 14 / 14 |
+| False hits (fact not stored; best is 0) | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+
+With Gemma 26B, all the misses were "no answer". There were no wrong values. The small E2B model gave some wrong values. Indirect questions are the weak point.
+
+**VRAM and time.** Gemma 4 26B MoE, INT4, on one Intel Arc A770 (16 GB), with 1 or 2 questions for each length:
+
+| Text length | Full history in the prompt | With mustache-mem |
+|---|---|---|
+| 33k tokens | 15.7 to 15.8 GiB, 43 to 61 s | 14.6 GiB, 0.3 s |
+| 66k tokens | 15.8 GiB, 168 s | not measured |
+| 99k tokens | out of memory | 14.7 GiB, 0.5 to 0.6 s |
+| 132k tokens | out of memory | 14.7 GiB, 0.3 s |
+
+The time with mustache-mem is the time of the final check by the model. It does not include the write. The model must read each new text one time to write its facts. That took about 0.5 s for each piece of text with a number in it.
+
+**1 million tokens.** [PLACEHOLDER: the result of the 1M needle test with Qwen4 35B comes here.]
+
+**Read time on the CPU.** The median was 0.27 ms, and the 95th percentile was 0.34 ms, with the small stores of the test (not more than about 210 facts). The search examines all facts, so the time increases with the number of facts.
+
+## Limits
+
+- **The file is not encrypted.** Do not put passwords, keys or other secrets in it, unless you protect the file.
+- The tests used facts with numbers (codes and similar values), and English text.
+- The search examines all facts. For more than about 10,000 facts, measure the read time first.
+- mustache-mem does not read your chats by itself. Your model or agent must call `set` or `remember`.
+
+## Tests
+
+```
+pip install pytest
+python -m pytest tests
+```
+
+## Contribute
+
+Open an issue for a bug, a question or an idea. We do not accept code from other persons at this time, because we also sell commercial licenses.
+
+## License
+
+Copyright (c) 2026 TheSanchezian, MustacheOS.
+
+- **Noncommercial use:** free, with the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- **Small companies:** free after registration, if revenue and funding are each less than US$1 million. See [COMMERCIAL.md](COMMERCIAL.md).
+- **All other commercial use, and all sales of mustache-mem:** you must have a paid license. See [COMMERCIAL.md](COMMERCIAL.md).
+
+mustache-mem uses `numpy` (BSD), `model2vec` (MIT) and the model `minishlab/blink-8M` (MIT). They are not part of this repository, and they keep their own licenses.

@@ -1,0 +1,74 @@
+{
+ "label": "u4_mem131k",
+ "idle_gb": 14.462,
+ "rows": [
+  {
+   "mode": "mem_write",
+   "D": 98304,
+   "llm_calls": 651,
+   "s": 7.8,
+   "peak_gb": 14.672
+  },
+  {
+   "mode": "mem",
+   "D": 98304,
+   "prompt_tokens": 53,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 0.5,
+   "peak_gb": 14.665
+  },
+  {
+   "mode": "mem_write",
+   "D": 98304,
+   "llm_calls": 647,
+   "s": 88.9,
+   "peak_gb": 14.675
+  },
+  {
+   "mode": "mem",
+   "D": 98304,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 0.6,
+   "peak_gb": 14.666
+  },
+  {
+   "mode": "mem_write",
+   "D": 131072,
+   "llm_calls": 885,
+   "s": 465.8,
+   "peak_gb": 14.713
+  },
+  {
+   "mode": "mem",
+   "D": 131072,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "2909",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 14.704
+  },
+  {
+   "mode": "mem_write",
+   "D": 131072,
+   "llm_calls": 879,
+   "s": 4.6,
+   "peak_gb": 14.709
+  },
+  {
+   "mode": "mem",
+   "D": 131072,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 14.7
+  }
+ ]
+}

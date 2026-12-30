@@ -1,0 +1,33 @@
+{
+ "label": "u4_fullbig",
+ "idle_gb": 14.462,
+ "rows": [
+  {
+   "mode": "full",
+   "D": 49152,
+   "prompt_tokens": 49687,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 120.6,
+   "peak_gb": 15.782
+  },
+  {
+   "mode": "mem_write",
+   "D": 49152,
+   "llm_calls": 312,
+   "s": 99.4,
+   "peak_gb": 15.769
+  },
+  {
+   "mode": "mem",
+   "D": 49152,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 21.6,
+   "peak_gb": 15.654
+  }
+ ]
+}

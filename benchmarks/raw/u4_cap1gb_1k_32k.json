@@ -1,0 +1,490 @@
+{
+ "label": "u4_1gb",
+ "idle_gb": 15.488,
+ "rows": [
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 8.3,
+   "peak_gb": 15.605
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 10,
+   "s": 0.5,
+   "peak_gb": 15.289
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 8.5,
+   "peak_gb": 15.523
+  },
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 2.3,
+   "peak_gb": 15.702
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 16,
+   "s": 0.3,
+   "peak_gb": 15.514
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 1.8,
+   "peak_gb": 15.514
+  },
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "5310",
+   "error": null,
+   "s": 6.7,
+   "peak_gb": 15.605
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 28,
+   "s": 0.3,
+   "peak_gb": 15.556
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5310",
+   "error": null,
+   "s": 3.8,
+   "peak_gb": 15.536
+  },
+  {
+   "mode": "full",
+   "D": 2048,
+   "prompt_tokens": 2583,
+   "ok": true,
+   "answer": "2909",
+   "error": null,
+   "s": 3.3,
+   "peak_gb": 15.725
+  },
+  {
+   "mode": "mem_write",
+   "D": 2048,
+   "llm_calls": 34,
+   "s": 10.9,
+   "peak_gb": 15.521
+  },
+  {
+   "mode": "mem",
+   "D": 2048,
+   "ok": false,
+   "answer": null,
+   "error": "memory abstained",
+   "path": "gate3"
+  },
+  {
+   "mode": "full",
+   "D": 2048,
+   "prompt_tokens": 2583,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 4.2,
+   "peak_gb": 15.722
+  },
+  {
+   "mode": "mem_write",
+   "D": 2048,
+   "llm_calls": 38,
+   "s": 11.2,
+   "peak_gb": 15.664
+  },
+  {
+   "mode": "mem",
+   "D": 2048,
+   "prompt_tokens": 48,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 3.0,
+   "peak_gb": 15.664
+  },
+  {
+   "mode": "full",
+   "D": 2048,
+   "prompt_tokens": 2583,
+   "ok": true,
+   "answer": "3571",
+   "error": null,
+   "s": 5.3,
+   "peak_gb": 15.735
+  },
+  {
+   "mode": "mem_write",
+   "D": 2048,
+   "llm_calls": 31,
+   "s": 2.8,
+   "peak_gb": 15.438
+  },
+  {
+   "mode": "mem",
+   "D": 2048,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "3571",
+   "error": null,
+   "s": 0.4,
+   "peak_gb": 15.442
+  },
+  {
+   "mode": "full",
+   "D": 4096,
+   "prompt_tokens": 4631,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 6.7,
+   "peak_gb": 15.73
+  },
+  {
+   "mode": "mem_write",
+   "D": 4096,
+   "llm_calls": 48,
+   "s": 2.1,
+   "peak_gb": 15.339
+  },
+  {
+   "mode": "mem",
+   "D": 4096,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 15.438
+  },
+  {
+   "mode": "full",
+   "D": 4096,
+   "prompt_tokens": 4631,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 7.6,
+   "peak_gb": 15.71
+  },
+  {
+   "mode": "mem_write",
+   "D": 4096,
+   "llm_calls": 40,
+   "s": 10.9,
+   "peak_gb": 15.518
+  },
+  {
+   "mode": "mem",
+   "D": 4096,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 1.6,
+   "peak_gb": 15.49
+  },
+  {
+   "mode": "full",
+   "D": 4096,
+   "prompt_tokens": 4631,
+   "ok": true,
+   "answer": "7503",
+   "error": null,
+   "s": 4.8,
+   "peak_gb": 15.641
+  },
+  {
+   "mode": "mem_write",
+   "D": 4096,
+   "llm_calls": 45,
+   "s": 3.6,
+   "peak_gb": 15.521
+  },
+  {
+   "mode": "mem",
+   "D": 4096,
+   "prompt_tokens": 48,
+   "ok": true,
+   "answer": "7503",
+   "error": null,
+   "s": 2.8,
+   "peak_gb": 15.651
+  },
+  {
+   "mode": "full",
+   "D": 8192,
+   "prompt_tokens": 8727,
+   "ok": true,
+   "answer": "9587",
+   "error": null,
+   "s": 14.5,
+   "peak_gb": 15.623
+  },
+  {
+   "mode": "mem_write",
+   "D": 8192,
+   "llm_calls": 93,
+   "s": 6.9,
+   "peak_gb": 15.52
+  },
+  {
+   "mode": "mem",
+   "D": 8192,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "9587",
+   "error": null,
+   "s": 2.6,
+   "peak_gb": 15.506
+  },
+  {
+   "mode": "full",
+   "D": 8192,
+   "prompt_tokens": 8727,
+   "ok": true,
+   "answer": "5899",
+   "error": null,
+   "s": 8.8,
+   "peak_gb": 15.611
+  },
+  {
+   "mode": "mem_write",
+   "D": 8192,
+   "llm_calls": 89,
+   "s": 2.4,
+   "peak_gb": 15.188
+  },
+  {
+   "mode": "mem",
+   "D": 8192,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5899",
+   "error": null,
+   "s": 0.5,
+   "peak_gb": 15.437
+  },
+  {
+   "mode": "full",
+   "D": 8192,
+   "prompt_tokens": 8727,
+   "ok": true,
+   "answer": "3971",
+   "error": null,
+   "s": 7.7,
+   "peak_gb": 15.789
+  },
+  {
+   "mode": "mem_write",
+   "D": 8192,
+   "llm_calls": 83,
+   "s": 6.8,
+   "peak_gb": 15.579
+  },
+  {
+   "mode": "mem",
+   "D": 8192,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "3971",
+   "error": null,
+   "s": 1.1,
+   "peak_gb": 15.438
+  },
+  {
+   "mode": "full",
+   "D": 16384,
+   "prompt_tokens": 16919,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 23.6,
+   "peak_gb": 15.759
+  },
+  {
+   "mode": "mem_write",
+   "D": 16384,
+   "llm_calls": 98,
+   "s": 28.4,
+   "peak_gb": 15.542
+  },
+  {
+   "mode": "mem",
+   "D": 16384,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "8918",
+   "error": null,
+   "s": 1.9,
+   "peak_gb": 15.343
+  },
+  {
+   "mode": "full",
+   "D": 16384,
+   "prompt_tokens": 16919,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 16.1,
+   "peak_gb": 15.556
+  },
+  {
+   "mode": "mem_write",
+   "D": 16384,
+   "llm_calls": 108,
+   "s": 26.9,
+   "peak_gb": 15.487
+  },
+  {
+   "mode": "mem",
+   "D": 16384,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4583",
+   "error": null,
+   "s": 4.6,
+   "peak_gb": 15.512
+  },
+  {
+   "mode": "full",
+   "D": 16384,
+   "prompt_tokens": 16919,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 15.6,
+   "peak_gb": 15.776
+  },
+  {
+   "mode": "mem_write",
+   "D": 16384,
+   "llm_calls": 107,
+   "s": 41.5,
+   "peak_gb": 15.583
+  },
+  {
+   "mode": "mem",
+   "D": 16384,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5538",
+   "error": null,
+   "s": 0.9,
+   "peak_gb": 15.489
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 15.1,
+   "peak_gb": 15.722
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 213,
+   "s": 15.7,
+   "peak_gb": 15.455
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5023",
+   "error": null,
+   "s": 5.4,
+   "peak_gb": 15.463
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 16.4,
+   "peak_gb": 15.781
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 209,
+   "s": 30.2,
+   "peak_gb": 15.52
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "9429",
+   "error": null,
+   "s": 2.3,
+   "peak_gb": 15.371
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": false,
+   "answer": null,
+   "error": "Check 'status != GenerationStatus::IGNORED' failed at C:\\Jenkins\\workspace\\private-ci\\ie\\build-windows-vs2022\\b\\repos\\openvino.genai\\src\\cpp\\src\\utils.hpp:70:\nRequest 0 was dropped by the scheduler because it did not fit in the available cache budget (out of memory). Increase cache_size / num_kv_blo",
+   "s": 13.7,
+   "peak_gb": 15.635
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 203,
+   "s": 33.9,
+   "peak_gb": 15.635
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 52,
+   "ok": true,
+   "answer": "8610",
+   "error": null,
+   "s": 6.6,
+   "peak_gb": 15.506
+  }
+ ]
+}

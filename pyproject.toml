@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mustache-mem"
+version = "0.2.0"
+description = "A standalone memory for any language model: SQLite store, CPU only, no training."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "model2vec>=0.4"]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE.md", "COMMERCIAL.md"]
+# This line stops an upload to PyPI. Remove it only at the public release.
+classifiers = ["Private :: Do Not Upload"]
+
+[project.urls]
+Homepage = "https://www.mustacheos.com"
+
+[project.scripts]
+mustache-mem = "mustache_mem.cli:main"
+
+[tool.setuptools]
+packages = ["mustache_mem"]

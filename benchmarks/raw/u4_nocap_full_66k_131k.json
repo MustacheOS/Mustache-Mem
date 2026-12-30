@@ -1,0 +1,36 @@
+{
+ "label": "u4_fullbig",
+ "idle_gb": 14.462,
+ "rows": [
+  {
+   "mode": "full",
+   "D": 65536,
+   "prompt_tokens": 66071,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 168.4,
+   "peak_gb": 15.821
+  },
+  {
+   "mode": "full",
+   "D": 98304,
+   "prompt_tokens": 98839,
+   "ok": false,
+   "answer": null,
+   "error": "Exception from openvino\\openvino\\src\\inference\\src\\cpp\\infer_request.cpp:224:\nCheck '!exceed_allocatable_mem_size' failed at openvino\\openvino\\src\\plugins\\intel_gpu\\src\\runtime\\engine.cpp:324:\n[GPU] Exceeded max size of memory object allocation: requested 4453875712 bytes, but max alloc size support",
+   "s": 8.3,
+   "peak_gb": 15.625
+  },
+  {
+   "mode": "full",
+   "D": 131072,
+   "prompt_tokens": 131607,
+   "ok": false,
+   "answer": null,
+   "error": "Exception from openvino\\openvino\\src\\inference\\src\\cpp\\infer_request.cpp:224:\nCheck '!exceed_allocatable_mem_size' failed at openvino\\openvino\\src\\plugins\\intel_gpu\\src\\runtime\\engine.cpp:324:\n[GPU] Exceeded max size of memory object allocation: requested 5930270720 bytes, but max alloc size support",
+   "s": 10.2,
+   "peak_gb": 14.559
+  }
+ ]
+}

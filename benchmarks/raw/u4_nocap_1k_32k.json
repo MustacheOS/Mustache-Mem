@@ -1,0 +1,328 @@
+{
+ "label": "u4_nocap",
+ "idle_gb": 14.462,
+ "rows": [
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 3.5,
+   "peak_gb": 15.002
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 10,
+   "s": 0.4,
+   "peak_gb": 14.909
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4746",
+   "error": null,
+   "s": 0.6,
+   "peak_gb": 14.914
+  },
+  {
+   "mode": "full",
+   "D": 1024,
+   "prompt_tokens": 1559,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 1.0,
+   "peak_gb": 15.04
+  },
+  {
+   "mode": "mem_write",
+   "D": 1024,
+   "llm_calls": 16,
+   "s": 0.3,
+   "peak_gb": 14.915
+  },
+  {
+   "mode": "mem",
+   "D": 1024,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4789",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 14.919
+  },
+  {
+   "mode": "full",
+   "D": 2048,
+   "prompt_tokens": 2583,
+   "ok": true,
+   "answer": "2909",
+   "error": null,
+   "s": 1.7,
+   "peak_gb": 15.515
+  },
+  {
+   "mode": "mem_write",
+   "D": 2048,
+   "llm_calls": 34,
+   "s": 3.5,
+   "peak_gb": 15.127
+  },
+  {
+   "mode": "mem",
+   "D": 2048,
+   "ok": false,
+   "answer": null,
+   "error": "memory abstained",
+   "path": "gate3"
+  },
+  {
+   "mode": "full",
+   "D": 2048,
+   "prompt_tokens": 2583,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 1.5,
+   "peak_gb": 15.43
+  },
+  {
+   "mode": "mem_write",
+   "D": 2048,
+   "llm_calls": 38,
+   "s": 2.6,
+   "peak_gb": 15.138
+  },
+  {
+   "mode": "mem",
+   "D": 2048,
+   "prompt_tokens": 48,
+   "ok": true,
+   "answer": "2263",
+   "error": null,
+   "s": 0.4,
+   "peak_gb": 15.132
+  },
+  {
+   "mode": "full",
+   "D": 4096,
+   "prompt_tokens": 4631,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 4.3,
+   "peak_gb": 15.728
+  },
+  {
+   "mode": "mem_write",
+   "D": 4096,
+   "llm_calls": 48,
+   "s": 1.6,
+   "peak_gb": 15.323
+  },
+  {
+   "mode": "mem",
+   "D": 4096,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "6001",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 15.303
+  },
+  {
+   "mode": "full",
+   "D": 4096,
+   "prompt_tokens": 4631,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 6.7,
+   "peak_gb": 15.603
+  },
+  {
+   "mode": "mem_write",
+   "D": 4096,
+   "llm_calls": 40,
+   "s": 2.6,
+   "peak_gb": 15.044
+  },
+  {
+   "mode": "mem",
+   "D": 4096,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "8030",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 15.034
+  },
+  {
+   "mode": "full",
+   "D": 8192,
+   "prompt_tokens": 8727,
+   "ok": true,
+   "answer": "9587",
+   "error": null,
+   "s": 10.6,
+   "peak_gb": 15.539
+  },
+  {
+   "mode": "mem_write",
+   "D": 8192,
+   "llm_calls": 93,
+   "s": 5.9,
+   "peak_gb": 15.26
+  },
+  {
+   "mode": "mem",
+   "D": 8192,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "9587",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 15.256
+  },
+  {
+   "mode": "full",
+   "D": 8192,
+   "prompt_tokens": 8727,
+   "ok": true,
+   "answer": "5899",
+   "error": null,
+   "s": 20.3,
+   "peak_gb": 15.584
+  },
+  {
+   "mode": "mem_write",
+   "D": 8192,
+   "llm_calls": 89,
+   "s": 2.6,
+   "peak_gb": 15.395
+  },
+  {
+   "mode": "mem",
+   "D": 8192,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5899",
+   "error": null,
+   "s": 0.3,
+   "peak_gb": 15.293
+  },
+  {
+   "mode": "full",
+   "D": 16384,
+   "prompt_tokens": 16919,
+   "ok": true,
+   "answer": "8918",
+   "error": null,
+   "s": 22.7,
+   "peak_gb": 15.348
+  },
+  {
+   "mode": "mem_write",
+   "D": 16384,
+   "llm_calls": 98,
+   "s": 31.8,
+   "peak_gb": 15.498
+  },
+  {
+   "mode": "mem",
+   "D": 16384,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "8918",
+   "error": null,
+   "s": 0.5,
+   "peak_gb": 15.49
+  },
+  {
+   "mode": "full",
+   "D": 16384,
+   "prompt_tokens": 16919,
+   "ok": true,
+   "answer": "4583",
+   "error": null,
+   "s": 27.1,
+   "peak_gb": 15.49
+  },
+  {
+   "mode": "mem_write",
+   "D": 16384,
+   "llm_calls": 108,
+   "s": 72.0,
+   "peak_gb": 15.693
+  },
+  {
+   "mode": "mem",
+   "D": 16384,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "4583",
+   "error": null,
+   "s": 1.0,
+   "peak_gb": 15.283
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": true,
+   "answer": "5023",
+   "error": null,
+   "s": 60.9,
+   "peak_gb": 15.686
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 213,
+   "s": 187.1,
+   "peak_gb": 15.715
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "5023",
+   "error": null,
+   "s": 12.4,
+   "peak_gb": 15.68
+  },
+  {
+   "mode": "full",
+   "D": 32768,
+   "prompt_tokens": 33303,
+   "ok": true,
+   "answer": "9429",
+   "error": null,
+   "s": 42.5,
+   "peak_gb": 15.778
+  },
+  {
+   "mode": "mem_write",
+   "D": 32768,
+   "llm_calls": 209,
+   "s": 159.2,
+   "peak_gb": 15.764
+  },
+  {
+   "mode": "mem",
+   "D": 32768,
+   "prompt_tokens": 50,
+   "ok": true,
+   "answer": "9429",
+   "error": null,
+   "s": 16.8,
+   "peak_gb": 15.67
+  }
+ ]
+}
