@@ -11,14 +11,14 @@ mustache-mem keeps facts in one SQLite file on your computer. Your model or agen
 
 mustache-mem is **source-available**. Noncommercial use is free. You must have our permission to sell it. See [License](#license).
 
-A project of [MustacheOS](https://www.mustacheos.com).
+A project of [MustacheOS](https://mustacheos.com). Source: [github.com/MustacheOS](https://github.com/MustacheOS).
 
 ## Install
 
 You must have Python 3.10 or later.
 
 ```
-pip install git+https://github.com/[MUSTACHEOS-ACCOUNT]/mustache-mem
+pip install mustache-mem
 ```
 
 On the first read or write, mustache-mem downloads the embedding model `minishlab/blink-8M` (about 30 MB) from Hugging Face. After that, it uses the local copy.

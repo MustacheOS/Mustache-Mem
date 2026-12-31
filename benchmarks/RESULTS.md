@@ -1,6 +1,6 @@
 # Test results of mustache-mem
 
-These results are from December 26 to 30, 2026. The engine version is 0.2.0.
+These results are from December 26 to 30, 2026. The engine version is 0.2.0. Version 1.0.0 has the same engine.
 
 ## Method
 

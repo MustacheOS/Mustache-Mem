@@ -7,7 +7,7 @@ import sys
 
 from .engine import Memory
 
-VERSION = "0.2.0"
+VERSION = "1.0.0"
 TOOLS = [
     dict(name="remember",
          description="Store a fact: a key (owner and attribute), its value, and 3 to 5 aliases (other names for the "
