@@ -1,4 +1,4 @@
-# mustache-mem
+# Mustache-Mem
 
 **Memory for any language model. It runs on the CPU, uses no VRAM and needs no training.**
 

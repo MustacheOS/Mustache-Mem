@@ -22,8 +22,8 @@ keywords = ["llm", "memory", "agents", "mcp", "sqlite", "rag"]
 
 [project.urls]
 Homepage = "https://mustacheos.com"
-Repository = "https://github.com/MustacheOS/mustache-mem"
-Issues = "https://github.com/MustacheOS/mustache-mem/issues"
+Repository = "https://github.com/MustacheOS/Mustache-Mem"
+Issues = "https://github.com/MustacheOS/Mustache-Mem/issues"
 Organization = "https://github.com/MustacheOS"
 
 [project.scripts]
