@@ -32,7 +32,15 @@ def main(argv=None) -> int:
     if a.cmd == "mcp":
         from .mcp_server import serve
         return serve(a.db)
-    from .engine import Memory
+    from .engine import Memory, ModelDownloadError
+    try:
+        return run(a, Memory)
+    except ModelDownloadError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 3
+
+
+def run(a, Memory) -> int:
     with Memory(a.db) as m:
         if a.cmd == "set":
             try:

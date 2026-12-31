@@ -18,6 +18,7 @@ On a pass, the read returns the top-k candidates (default 3) for the main model 
 from __future__ import annotations
 
 import json
+import os
 import math
 import re
 import sqlite3
@@ -51,6 +52,14 @@ def drop_value(s: str, value: str) -> str:
 def alias_ok(k: str) -> bool:
     w = k.split()
     return len(w) >= 2 and any(x not in GENERIC and not x.isdigit() for x in w)
+
+
+BUNDLED_NAME = "minishlab/blink-8M"
+BUNDLED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "blink-8M")
+
+
+class ModelDownloadError(RuntimeError):
+    """The embedding model could not be loaded (on the first run it is downloaded from Hugging Face)."""
 
 
 class Memory:
@@ -88,7 +97,15 @@ class Memory:
     def _embed(self, texts: list[str]) -> np.ndarray:
         if self._emb is None:
             from model2vec import StaticModel
-            self._emb = StaticModel.from_pretrained(self.embed_model)
+            src = self.embed_model
+            if src == BUNDLED_NAME and os.path.isfile(os.path.join(BUNDLED_DIR, "model.safetensors")):
+                src = BUNDLED_DIR  # the copy in the package: no download
+            try:
+                self._emb = StaticModel.from_pretrained(src)
+            except Exception as e:  # no network, proxy, missing repo, bad cache
+                name = self.embed_model.rsplit("/", 1)[-1]
+                raise ModelDownloadError(f"Couldn't download the {name} model from Hugging Face. "
+                                         "Check your connection and run again.") from e
         v = np.asarray(self._emb.encode(texts), dtype=np.float32)
         return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-8)
 

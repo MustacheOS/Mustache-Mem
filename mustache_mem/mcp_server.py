@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import sys
 
-from .engine import Memory
+from .engine import Memory, ModelDownloadError
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 TOOLS = [
     dict(name="remember",
          description="Store a fact: a key (owner and attribute), its value, and 3 to 5 aliases (other names for the "
@@ -62,7 +62,7 @@ def handle(m: Memory, req: dict) -> dict | None:
             return err(-32602, f"unknown tool: {name}")
         try:
             out = call(m, name, p.get("arguments") or {})
-        except (KeyError, ValueError, TypeError) as e:  # a bad argument is a tool error, not a protocol error
+        except (KeyError, ValueError, TypeError, ModelDownloadError) as e:  # a tool error, not a protocol error
             return ok(dict(content=[dict(type="text", text=f"error: {e}")], isError=True))
         return ok(dict(content=[dict(type="text", text=json.dumps(out))], structuredContent=out, isError=False))
     return err(-32601, f"method not found: {meth}")

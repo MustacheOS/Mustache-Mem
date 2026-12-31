@@ -13,6 +13,8 @@ mustache-mem is **source-available**. Noncommercial use is free. You must have o
 
 A project of [MustacheOS](https://mustacheos.com). Source: [github.com/MustacheOS](https://github.com/MustacheOS).
 
+**Release notes:** version 1.0.1 (2026-12-31) includes the blink-8M model and shows a clear error if the model is not available. See [CHANGELOG.md](CHANGELOG.md).
+
 ## Install
 
 You must have Python 3.10 or later.
@@ -21,7 +23,7 @@ You must have Python 3.10 or later.
 pip install mustache-mem
 ```
 
-On the first read or write, mustache-mem downloads the embedding model `minishlab/blink-8M` (about 30 MB) from Hugging Face. After that, it uses the local copy.
+The package includes the embedding model `minishlab/blink-8M` (about 30 MB, MIT License). Thus mustache-mem does not download a model, and it works with no network connection.
 
 ## Use the command line
 
