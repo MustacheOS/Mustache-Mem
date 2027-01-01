@@ -12,4 +12,4 @@
 - SQLite memory file, CLI (`set`, `get`, `forget`), and an MCP server with 3 tools (`remember`, `recall`, `forget`).
 - Hybrid read: exact key and alias lookup, then blink-8M dense search and FTS5 BM25, fused with RRF, with 3 gates.
 - Strict update merge with tombstones. A replaced value is not read again.
-- Benchmarks with Gemma 4 E2B, Gemma 4 26B MoE INT4 and Qwen4 35B BITCOS, 1k to 1M tokens. See `benchmarks/RESULTS.md`.
+- Benchmarks with Gemma 4 E2B, Gemma 4 26B MoE INT4 and Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored, 1k to 1M tokens. See `benchmarks/RESULTS.md`.

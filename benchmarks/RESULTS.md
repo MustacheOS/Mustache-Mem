@@ -38,7 +38,7 @@ Read time on the CPU: 0.27 ms median, 0.34 ms at the 95th percentile. Raw data: 
 
 Raw data: `raw/suite_e2b_spans.json`.
 
-## Recall, Qwen4 35B BITCOS
+## Recall, Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored
 
 | Test | 1k | 4k | 16k | 32k |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ One Intel Arc A770 (16 GB). KV cache: u4, with no size limit. The items are from
 
 Raw data: `raw/u4_*.json`.
 
-## 1 million tokens, Qwen4 35B BITCOS
+## 1 million tokens, Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored
 
 One item. The first code is at the start of the text, and the new code is in the middle.
 
@@ -91,7 +91,7 @@ One item. The first code is at the start of the text, and the new code is in the
 
 Raw data: `raw/qwen35_1m_memory.json`.
 
-## Time from 1k to 132k tokens, Qwen4 35B BITCOS
+## Time from 1k to 132k tokens, Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored
 
 | Prompt tokens | Full history: correct | Full history: time | mustache-mem: correct | mustache-mem: check time |
 |---|---|---|---|---|
@@ -101,7 +101,7 @@ Raw data: `raw/qwen35_1m_memory.json`.
 
 The peak VRAM was 15.3 to 15.8 GiB for both. Raw data: `raw/qwen35_vram_*.json`.
 
-VRAM for Qwen4 35B BITCOS is flat with the full history also, because its runtime keeps old KV data in CPU memory. Thus, for this model, the comparison is about time and accuracy, not VRAM.
+VRAM for Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored is flat with the full history also, because its runtime keeps old KV data in CPU memory. Thus, for this model, the comparison is about time and accuracy, not VRAM.
 
 ## Read time and the number of facts
 
