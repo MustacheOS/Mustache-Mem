@@ -110,7 +110,7 @@ Full results, method and limits: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 **Recall.** Each cell is the number of correct answers out of 20, at 1k / 4k / 16k / 32k tokens of text. The main model checked the candidates.
 
-| Test | Gemma 4 26B MoE, INT4 | Qwen4 35B BITCOS | Gemma 4 E2B |
+| Test | Gemma 4 26B MoE, INT4 | [Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored](https://huggingface.co/TheSanchezian/Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored) | Gemma 4 E2B |
 |---|---|---|---|
 | Changed fact (Update) | 20 / 20 / 20 / 20 | 20 / 20 / 20 / 20 | 20 / 20 / 19 / 19 |
 | Question with new words | 20 / 19 / 20 / 20 | 20 / 19 / 20 / 20 | 19 / 18 / 19 / 18 |
@@ -130,7 +130,7 @@ With Gemma 26B and Qwen4 35B, all the misses were "no answer". There were no wro
 
 The time with mustache-mem is the time of the final check by the model. It does not include the write. The model must read each new text one time to write its facts. That took about 0.5 s for each piece of text with a number in it.
 
-**1 million tokens.** We did one test with Qwen4 35B BITCOS on the same card. The text had a code at the start and a new code in the middle. The model gave the correct, new code.
+**1 million tokens.** We did one test with Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored on the same card. The text had a code at the start and a new code in the middle. The model gave the correct, new code.
 
 | | Full history in the prompt | With mustache-mem |
 |---|---|---|
