@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (not released)
+
+- Correction: an update of a fact with a short key ("phone number", "birthday") now replaces the old value, also if the old fact has longer aliases and the new write has none. Before, the two values stayed, and an alias could return the old value. `how` is `key` for this update.
+- Correction: a short value does not damage the key. Before, "notification sound" with the value "on" became "notificati sound", and the next update did not find it.
+- Limit: if the old fact and the new write have the same short key and different longer aliases, the two facts stay, because they can be different facts. Use a key with the owner and the attribute ("Anna phone number").
+- This version does not repair files that already have the two values. To repair a fact, use `forget` with each `fact_id`, then store the fact again.
+- New tests: `tests/test_short_keys.py`.
+
 ## 1.0.1 (2026-12-31)
 
 - The package includes the blink-8M embedding model (MIT License, from minishlab/blink-8M on Hugging Face). mustache-mem does not download a model on the first run, and it works with no network connection.
