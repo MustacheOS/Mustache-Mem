@@ -1,5 +1,7 @@
 # Mustache-Mem
 
+[![PyPI downloads](https://img.shields.io/pepy/dt/mustache-mem?label=PyPI%20downloads)](https://pepy.tech/projects/mustache-mem)
+
 **Memory for any language model. It runs on the CPU, uses no VRAM and needs no training.**
 
 mustache-mem keeps facts in one SQLite file on your computer. Your model or agent writes a fact one time. Later, it asks for the fact and gets a maximum of 3 short candidates, not the full history. If no stored fact is a good match, mustache-mem returns nothing.
