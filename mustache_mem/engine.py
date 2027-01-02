@@ -1,8 +1,8 @@
 """mustache-mem engine.
 
 Write: a fact has one canonical key, 3 to 5 aliases and one value, under one fact_id. Generic aliases are
-blocked. A write replaces an old fact when (a) its key or one of its aliases already points to the old fact, or
-(b) strict update merge: the full canonical key of exactly one old fact (owner word(s) and attribute word(s)) is in
+blocked. A write replaces an old fact when (a) its key or one of its aliases already points to the old fact,
+or exactly one old fact has the same one-word key ("phone number"; see _same_short_key), or (b) strict update merge: the full canonical key of exactly one old fact (owner word(s) and attribute word(s)) is in
 the words of the new write near its value, the new key does not add words to that old key ("backup access code"
 is another attribute), and the dense similarity of the two is >= merge_cos. Different
 attributes of the same owner (for example "server IP" and "door PIN") do not merge, because the key words differ.
@@ -45,8 +45,8 @@ def norm_key(s: str) -> str:
 
 
 def drop_value(s: str, value: str) -> str:
-    """The text s without the value in it (case is ignored)."""
-    return " ".join(re.sub(re.escape(value), " ", s, flags=re.I).split()) if value else s
+    """The text s without the value in it, as full words only ("on" does not change "notification"). Case is ignored."""
+    return " ".join(re.sub(r"(?<![^\W_])" + re.escape(value) + r"(?![^\W_])", " ", s, flags=re.I).split()) if value else s
 
 
 def alias_ok(k: str) -> bool:
@@ -142,6 +142,9 @@ class Memory:
         body = " ".join([text or "", key, " ".join(aliases or []), value])
         vec = self._embed([" ".join([text or "", key, " ".join(aliases or [])])])[0]
         if hit is None:
+            hit = self._same_short_key(key, cand)
+            how = "key" if hit is not None else None
+        if hit is None:
             hit = self._update_target(key, aliases or [], value, text or "")
             how = "merge" if hit is not None else None
         now = time.time()
@@ -168,6 +171,23 @@ class Memory:
             return w
         n = self.merge_window
         return [x for p in pos for x in w[max(0, p - n):p + len(vw) + n]]
+
+    def _same_short_key(self, key: str, cand: list[str]) -> int | None:
+        """A key with one useful word ("phone number", "birthday") is not in the alias table if the fact also has
+        longer aliases. Returns the one live fact with the same key, or None. If the old fact and the new write both
+        have longer aliases and none agrees ("Rowan": access code, alarm code), they can be different attributes:
+        do not replace."""
+        def full(k: str) -> list[str]:       # stop words count: "phone number" is not "phone", "my birthday" is not "her birthday"
+            return sorted(words(k.replace("_", " ")))
+
+        nk = norm_key(key)
+        if not nk or alias_ok(nk) or nk in GENERIC or nk.isdigit() or len(nk.split()) != 1:
+            return None
+        same = [r[0] for r in self.db.execute("SELECT id, key FROM facts WHERE dead=0") if full(r[1]) == full(key)]
+        if len(same) != 1:
+            return None                      # no old fact, or more than one: do not guess
+        old = [r[0] for r in self.db.execute("SELECT alias FROM aliases WHERE fact_id=?", (same[0],))]
+        return None if any(map(alias_ok, cand)) and any(map(alias_ok, old)) else same[0]
 
     def _update_target(self, key: str, aliases: list[str], value: str, text: str) -> int | None:
         """Strict update merge. Returns the one old fact that this write updates, or None."""

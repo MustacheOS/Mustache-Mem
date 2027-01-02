@@ -15,7 +15,7 @@ mustache-mem is **source-available**. Noncommercial use is free. You must have o
 
 A project of [MustacheOS](https://mustacheos.com). Source: [github.com/MustacheOS](https://github.com/MustacheOS).
 
-**Release notes:** version 1.0.1 (2026-12-31) includes the blink-8M model and shows a clear error if the model is not available. See [CHANGELOG.md](CHANGELOG.md).
+**Release notes:** version 1.0.2 corrects updates of facts with a short key, such as "phone number" or "birthday". See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
 

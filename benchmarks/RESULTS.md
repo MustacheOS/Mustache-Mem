@@ -2,6 +2,18 @@
 
 These results are from December 26 to 30, 2026. The engine version is 0.2.0. Version 1.0.0 has the same engine.
 
+## Version 1.0.2
+
+We did the full suite again (1k to 32k, all 3 models, the same items and settings) with the 1.0.2 engine. False hits stay at 0 in all cells.
+
+- Gemma 4 26B MoE INT4: all 16 cells are the same.
+- Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored: new words at 4k changed from 19 to 20. All other cells are the same.
+- Gemma 4 E2B: new words at 32k changed from 18 to 17. All other cells are the same.
+
+The E2B change has this cause. In one text, 1.0.2 stored a different key correctly ("season 2009 – 10", before "season 09 – 10"), so candidates 2 and 3 changed order. The correct fact stayed candidate 1. With the new order, the check by the small E2B model gave NONE. Thus the memory did not cause the miss. The Qwen change has the same cause, in the other direction.
+
+Raw data: `raw/suite_int4_26b_spans_1.0.2.json`, `raw/suite_qwen35_spans_1.0.2.json`, `raw/suite_e2b_spans_1.0.2.json`. The tables below are from version 1.0.0.
+
 ## Method
 
 - Each test item is a long text with one fact near the start. Other text fills the remaining length. The lengths are 1k, 4k, 16k and 32k tokens. There are 20 items for each test and each length.
