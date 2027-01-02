@@ -1,0 +1,27 @@
+{
+ "label": "int4_full_94208",
+ "D": 94208,
+ "idle_vram_gb": 14.462,
+ "idle_ram_rss_gb": 0.37,
+ "rows": [
+  {
+   "item": 0,
+   "owner": "Fenna",
+   "true": "8593",
+   "stale": "5260",
+   "context_tokens": 94238,
+   "full": {
+    "ok": true,
+    "answer": "8593",
+    "error": null,
+    "s": 228.9,
+    "usage": {},
+    "vram_gb": 15.851,
+    "ram_rss_gb": 34.48,
+    "ram_private_gb": 46.41,
+    "mem_proc_rss_gb": 0.81,
+    "sys_ram_used_gb": 47.77
+   }
+  }
+ ]
+}
