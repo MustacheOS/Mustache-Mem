@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (on GitHub, 2027-01-02; not on PyPI yet)
+## 1.1.0 (2027-01-02)
 
 - New embedding model: `mustache-embed-1`, made by MustacheOS. It replaces blink-8M. The model files are 9 MB (before: 31 MB).
 - In our test of short personal facts (40 facts, 240 questions with new words, no main model), the new model finds 53 % of the facts and blink-8M finds 26 %, at the same 5 % of weak results. For topics that were not in the training, the new model finds 43 %. The test is small, and one author wrote it.
