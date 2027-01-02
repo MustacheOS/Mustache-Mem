@@ -1,0 +1,27 @@
+{
+ "label": "int4_full_98304",
+ "D": 98304,
+ "idle_vram_gb": 14.462,
+ "idle_ram_rss_gb": 0.37,
+ "rows": [
+  {
+   "item": 0,
+   "owner": "Fenna",
+   "true": "8593",
+   "stale": "5260",
+   "context_tokens": 98334,
+   "full": {
+    "ok": false,
+    "answer": null,
+    "error": "{\"error\": \"Exception from openvino\\\\openvino\\\\src\\\\inference\\\\src\\\\cpp\\\\infer_request.cpp:224:\\nCheck '!exceed_allocatable_mem_size' failed at openvino\\\\openvino\\\\src\\\\plugins\\\\intel_gpu\\\\src\\\\runtime\\\\engine.cpp:324:\\n[GPU] Exceeded max size of memory object allocation: requested 4432158720 bytes, ",
+    "s": 4.6,
+    "usage": null,
+    "vram_gb": 15.842,
+    "ram_rss_gb": 11.86,
+    "ram_private_gb": 35.3,
+    "mem_proc_rss_gb": 0.81,
+    "sys_ram_used_gb": 24.32
+   }
+  }
+ ]
+}

@@ -125,8 +125,13 @@ With Gemma 26B and Qwen4 35B, all the misses were "no answer". There were no wro
 |---|---|---|
 | 33k tokens | 15.7 to 15.8 GiB, 43 to 61 s | 14.6 GiB, 0.3 s |
 | 66k tokens | 15.8 GiB, 168 s | 14.7 GiB, 0.3 to 0.6 s |
+| 94k tokens | 15.9 GiB, 229 s, 47.8 of 48 GiB PC RAM in use | |
 | 99k tokens | out of memory | 14.7 GiB, 0.5 to 0.6 s |
 | 132k tokens | out of memory | 14.7 GiB, 0.3 s |
+| 524k tokens | out of memory | 14.7 GiB, 0.5 s |
+| 950k tokens | out of memory | 14.8 GiB, 0.5 s |
+
+We used the OpenVINO GenAI server with the INT4 weights and an int4 (u4) KV cache. We sent only text: no image went to the vision part of the model. With full history, the limit is between 94k and 98k tokens. See "CPU RAM" in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 The time with mustache-mem is the time of the final check by the model. It does not include the write. The model must read each new text one time to write its facts. That took about 0.5 s for each piece of text with a number in it.
 

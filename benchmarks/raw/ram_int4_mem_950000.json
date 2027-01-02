@@ -1,0 +1,40 @@
+{
+ "label": "int4_mem_950000",
+ "D": 950000,
+ "idle_vram_gb": 14.462,
+ "idle_ram_rss_gb": 0.37,
+ "rows": [
+  {
+   "item": 0,
+   "owner": "Fenna",
+   "true": "8593",
+   "stale": "5260",
+   "context_tokens": 950030,
+   "mem_write": {
+    "spans": 8187,
+    "facts": 9,
+    "s": 1403.2,
+    "vram_gb": 14.819,
+    "ram_rss_gb": 15.45,
+    "ram_private_gb": 16.62,
+    "mem_proc_rss_gb": 0.9,
+    "sys_ram_used_gb": 28.54
+   },
+   "mem_read": {
+    "ok": true,
+    "answer": "8593",
+    "path": "fallback",
+    "memory_ms": 0.0,
+    "s": 0.5,
+    "usage": [
+     {}
+    ],
+    "vram_gb": 14.237,
+    "ram_rss_gb": 1.69,
+    "ram_private_gb": 16.64,
+    "mem_proc_rss_gb": 0.9,
+    "sys_ram_used_gb": 14.83
+   }
+  }
+ ]
+}

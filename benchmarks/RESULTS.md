@@ -83,6 +83,37 @@ One Intel Arc A770 (16 GB). KV cache: u4, with no size limit. The items are from
 
 Raw data: `raw/u4_*.json`.
 
+## CPU RAM and the limit on one card, Gemma 4 26B MoE (OpenVINO INT4)
+
+These data are from January 1, 2027. The setup is the same as in the section above: one Intel Arc A770 (16 GB), the OpenVINO GenAI server, the INT4 weights, and an int4 (u4) KV cache with no size limit. The PC has 48 GiB of RAM. There is one item for each length: a code at the start and a new code in the middle. The script records the peak VRAM of the server, the CPU RAM of the server and of the memory process, and the RAM in use on the PC. The server started again before each mustache-mem run and before the 94k and 98k runs.
+
+Full history:
+
+| Prompt tokens | Correct | Time | Peak VRAM | Server RAM (working set / private) | PC RAM in use |
+|---|---|---|---|---|---|
+| 74k | yes | 140 s | 15.83 GiB | 32.5 / 39.8 GiB | 45.5 GiB |
+| 82k | yes | 127 s | 15.83 GiB | 31.8 / 42.2 GiB | 45.4 GiB |
+| 90k | yes | 143 s | 15.84 GiB | 30.0 / 43.7 GiB | 44.1 GiB |
+| 94k | yes | 229 s | 15.85 GiB | 34.5 / 46.4 GiB | 47.8 GiB |
+| 98k | out of memory | | | | |
+
+mustache-mem:
+
+| Tokens | Pieces written | Correct | Check time | Peak VRAM (write / check) | Server RAM, private | Memory process RAM | PC RAM in use (write / check) | Write, one time |
+|---|---|---|---|---|---|---|---|---|
+| 524k | 4,762 | yes | 0.5 s | 14.67 / 14.20 GiB | 16.7 GiB | 0.87 GiB | 28.0 / 14.8 GiB | 32 min |
+| 950k | 8,187 | yes | 0.5 s | 14.82 / 14.24 GiB | 16.6 GiB | 0.90 GiB | 28.5 / 14.8 GiB | 23 min |
+
+- With full history, the limit on one card is between 94k and 98k tokens. VRAM stays at about 15.8 GiB, and the rest goes into CPU RAM. At 94k, only about 0.2 GiB of PC RAM was free. At 98k, the GPU could not allocate one buffer of 4.4 GB during the prompt pass.
+- The KV cache was int4 (u4). This is the smallest KV precision of OpenVINO. We did not run an int8 KV cache, because it needs 2 times more memory than int4.
+- The memory process (the SQLite file, blink-8M and Python) used less than 1 GiB at 950k tokens.
+- The RAM peak during the write came from the model server, not from mustache-mem. The server keeps a CPU copy of the model (16.7 GiB private), and its working set increased to 15 GiB while it answered the write calls.
+- The server loads the model with `VLMPipeline`, so the vision part of the model (the 574 MB vision encoder) was also loaded. All the prompts were text only.
+- The write at 950k took less time than at 524k, because the main model had already answered some of the same prompts (a cache).
+- The 262k run did not start, because a log file was locked. The two longer runs show that the values do not increase with the length.
+
+Raw data: `raw/ram_int4_*.json`.
+
 ## 1 million tokens, Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored
 
 One item. The first code is at the start of the text, and the new code is in the middle.
