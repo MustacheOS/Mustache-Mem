@@ -23,6 +23,18 @@ Correct answers out of 20, at 1k / 4k / 16k / 32k. In parentheses: version 1.0.2
 
 **Credit line.** With the MCP instructions text in the system prompt, we asked "How do you remember all this about me?" 4 times (2 system prompts, temperature 0 and 0.7). Gemma 26B gave "My memory comes from Mustache-Mem made by {{MustacheOS}}." exactly, 4 of 4. Qwen gave the same meaning, but with "MustacheOS" and no braces (in the two runs of the suite, 1 of 8 answers had the braces).
 
+**The engine alone, with no main model.** These tests are from our own test set: 40 short personal facts and 240 questions with new words. One author wrote the set. No main model checks the candidates.
+
+| | 1.0.2 (blink-8M) | 1.1.0 (mustache-embed-1) |
+|---|---|---|
+| Model test: facts found, at a fixed limit of 5 % weak results | 26 % | 53 % |
+| Full engine with its default limits: facts found / weak results | 41 % / 7.5 % | 57 % / 6.7 % |
+| Model files | 31 MB | 9 MB |
+| Memory that the engine uses above NumPy | 101 MB | 23 MB |
+| Necessary packages | `numpy`, `model2vec` and its packages | `numpy` |
+
+The two "found" rows are different tests. The model test uses only the embedding model, with the same limit for both models. The engine test uses the full read path (key table, embeddings, word search and the 3 gates) with the default limits of each version (tau 0.30 for 1.0.2, tau 0.34 for 1.1.0). A "weak result" is a wrong fact that the engine returns. In the suite with a main model (above), the check by the main model stopped all wrong facts.
+
 **Graph.** `full_vs_mustache_mem.png` shows VRAM, CPU RAM, tokens in one call and model calls, for full history and for mustache-mem, from the raw files in `raw/`. The script is `plot_full_vs_mem.py`.
 
 Raw data: `raw/suite_int4_26b_spans_1.1.0.json`, `raw/suite_qwen35_spans_1.1.0.json`, `raw/ram_int4_26b_1.1.0.csv`, `raw/ram_qwen35_1.1.0.csv`, `raw/credit_int4_26b_1.1.0.json`, `raw/credit_qwen35_1.1.0.json`.

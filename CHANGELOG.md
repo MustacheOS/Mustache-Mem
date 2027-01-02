@@ -11,6 +11,7 @@
 - The MCP server gives the client a credit line: "My memory comes from Mustache-Mem made by {{MustacheOS}}." Set `MUSTACHE_MEM_CREDIT` to `0` to remove it.
 - New tests: `tests/test_model_1_1.py`.
 - Suite with a main model (1k to 32k, the 1.0.2 items): indirect questions 19 / 19 / 19 / 19 with Gemma 4 26B INT4 (1.0.2: 15 / 14 / 15 / 13) and 18 / 20 / 20 / 20 with Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored (1.0.2: 16 / 18 / 18 / 18). Updates stay at 20 of 20. False hits stay at 0, and there are no wrong values. Without the check by the main model, there are more false hits (3 to 7 of 20, before 1). See `benchmarks/RESULTS.md`.
+- The full engine with its default limits, and no main model: 57 % of the facts found with 6.7 % weak results (1.0.2: 41 % / 7.5 %). The engine uses 23 MB of memory above NumPy (1.0.2: 101 MB). See `benchmarks/RESULTS.md`.
 - New graph: `benchmarks/full_vs_mustache_mem.png` (VRAM, CPU RAM, tokens and model calls, full history compared with mustache-mem).
 - The model files are not changed by Git on Windows (`.gitattributes`).
 
