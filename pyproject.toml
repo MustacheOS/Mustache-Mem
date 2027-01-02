@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mustache-mem"
-version = "1.0.2"
+version = "1.1.0"
 description = "A standalone memory for any language model: SQLite store, CPU only, no training."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24", "model2vec>=0.4"]
-license = "PolyForm-Noncommercial-1.0.0 AND MIT"
-license-files = ["LICENSE", "NOTICE.md", "COMMERCIAL.md", "mustache_mem/models/blink-8M/LICENSE"]
+dependencies = ["numpy>=1.24"]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE", "NOTICE.md", "COMMERCIAL.md", "mustache_mem/models/mustache-embed-1/SOURCES.md"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
@@ -33,4 +33,4 @@ mustache-mem = "mustache_mem.cli:main"
 packages = ["mustache_mem"]
 
 [tool.setuptools.package-data]
-mustache_mem = ["models/blink-8M/*"]
+mustache_mem = ["models/mustache-embed-1/*"]

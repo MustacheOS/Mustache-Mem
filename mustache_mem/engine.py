@@ -9,7 +9,7 @@ attributes of the same owner (for example "server IP" and "door PIN") do not mer
 A replace gives the new value a new fact_id, tombstones the old fact (dead=1, replaced_by=new id), moves all its
 aliases to the new fact and deletes its text-index row. A tombstoned fact is never read again.
 Read: (1) fast path: exact lookup of the normalized candidate keys (O(1), SQLite primary key).
-(2) fallback, only on a miss: dense (minishlab/blink-8M, static embeddings, CPU) and sparse (SQLite FTS5 BM25)
+(2) fallback, only on a miss: dense (mustache-embed-1, static embeddings, CPU) and sparse (SQLite FTS5 BM25)
 rankings, fused with RRF. 3 gates; if one fails, the read returns nothing:
   gate 1: drop common words from the query before scoring (stop list plus document frequency);
   gate 2: dense cosine of the top-1 fact >= tau;
@@ -54,18 +54,19 @@ def alias_ok(k: str) -> bool:
     return len(w) >= 2 and any(x not in GENERIC and not x.isdigit() for x in w)
 
 
-BUNDLED_NAME = "minishlab/blink-8M"
-BUNDLED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "blink-8M")
+BUNDLED_NAME = "mustache-embed-1"
+BUNDLED_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "mustache-embed-1")
+OLD_NAMES = {"minishlab/blink-8M"}    # the bundled model of versions 1.0.x: such a file is changed to the new model
 
 
 class ModelDownloadError(RuntimeError):
-    """The embedding model could not be loaded (on the first run it is downloaded from Hugging Face)."""
+    """The embedding model could not be loaded (a different model is downloaded from Hugging Face on the first run)."""
 
 
 class Memory:
-    def __init__(self, path: str = "mustache_mem.db", embed_model: str = "minishlab/blink-8M", tau: float = 0.30,
+    def __init__(self, path: str = "mustache_mem.db", embed_model: str = BUNDLED_NAME, tau: float = 0.34,
                  margin: float = 1.5, c0: float = 0.15, rrf_k: int = 60, df_frac: float = 0.2,
-                 merge_cos: float = 0.55, merge_window: int = 8):
+                 merge_cos: float = 0.50, merge_window: int = 8):
         self.path = path
         self.db = sqlite3.connect(path, timeout=10.0)
         if path != ":memory:":
@@ -81,33 +82,56 @@ class Memory:
         if "dead" not in cols:
             self.db.execute("ALTER TABLE facts ADD COLUMN dead INTEGER DEFAULT 0")
             self.db.execute("ALTER TABLE facts ADD COLUMN replaced_by INTEGER")
+        self.embed_model, self._emb = embed_model, None
         # the stored vectors are correct for one embedding model only: keep its name in the file and check it
         r = self.db.execute("SELECT v FROM meta WHERE k='embed_model'").fetchone()
         if r is None:
             self.db.execute("INSERT INTO meta VALUES ('embed_model', ?), ('schema', ?)", (embed_model, str(SCHEMA)))
         elif r[0] != embed_model:
-            raise ValueError(f"this memory file uses the embedding model {r[0]}, not {embed_model}")
+            if embed_model != BUNDLED_NAME or r[0] not in OLD_NAMES:
+                raise ValueError(f"this memory file uses the embedding model {r[0]}, not {embed_model}")
+            self._new_vectors()
         self.db.commit()
         self.merge_cos, self.merge_window = merge_cos, merge_window
-        self.embed_model, self._emb = embed_model, None
         self.tau, self.margin, self.c0, self.rrf_k, self.df_frac = tau, margin, c0, rrf_k, df_frac
         self.last = {}
 
     # --- dense model (lazy, CPU) ---
     def _embed(self, texts: list[str]) -> np.ndarray:
         if self._emb is None:
-            from model2vec import StaticModel
-            src = self.embed_model
-            if src == BUNDLED_NAME and os.path.isfile(os.path.join(BUNDLED_DIR, "model.safetensors")):
-                src = BUNDLED_DIR  # the copy in the package: no download
-            try:
-                self._emb = StaticModel.from_pretrained(src)
-            except Exception as e:  # no network, proxy, missing repo, bad cache
-                name = self.embed_model.rsplit("/", 1)[-1]
-                raise ModelDownloadError(f"Couldn't download the {name} model from Hugging Face. "
-                                         "Check your connection and run again.") from e
+            name = self.embed_model.rsplit("/", 1)[-1]
+            if self.embed_model == BUNDLED_NAME:
+                from .embedder import Embedder
+                try:
+                    self._emb = Embedder(BUNDLED_DIR)
+                except Exception as e:  # a missing or damaged file
+                    raise ModelDownloadError(f"Couldn't load the {name} model from the package. "
+                                             "Install mustache-mem again.") from e
+            else:
+                try:
+                    from model2vec import StaticModel
+                except ImportError as e:
+                    raise ModelDownloadError("A different embedding model needs the model2vec package. "
+                                             "Run: pip install model2vec") from e
+                try:
+                    self._emb = StaticModel.from_pretrained(self.embed_model)
+                except Exception as e:  # no network, proxy, missing repo, bad cache
+                    raise ModelDownloadError(f"Couldn't download the {name} model from Hugging Face. "
+                                             "Check your connection and run again.") from e
         v = np.asarray(self._emb.encode(texts), dtype=np.float32)
         return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-8)
+
+    def _new_vectors(self) -> None:
+        """Make the vectors of all live facts again with the current model (one time, for a file of version 1.0.x).
+        The facts, the aliases and the history do not change. If a step fails, the file stays as it was."""
+        rows = self.db.execute("SELECT f.id, f.value, t.body FROM facts f JOIN fts t ON t.rowid = f.id "
+                               "WHERE f.dead=0").fetchall()
+        for i in range(0, len(rows), 1000):
+            part = rows[i:i + 1000]
+            # the body of the text index is: text, key, aliases, value. The vector does not include the value.
+            vecs = self._embed([b[:-len(v)].rstrip() if b.endswith(v) else b for _, v, b in part])
+            self.db.executemany("UPDATE facts SET vec=? WHERE id=?", [(x.tobytes(), r[0]) for x, r in zip(vecs, part)])
+        self.db.execute("UPDATE meta SET v=? WHERE k='embed_model'", (self.embed_model,))
 
     def close(self) -> None:
         self.db.close()

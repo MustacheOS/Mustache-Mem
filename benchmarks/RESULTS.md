@@ -2,6 +2,31 @@
 
 These results are from December 26 to 30, 2026. The engine version is 0.2.0. Version 1.0.0 has the same engine.
 
+## Version 1.1.0
+
+January 2, 2027. The same suite (1k to 32k, the same items), with the 1.1.0 engine and its new embedding model `mustache-embed-1`. Default settings: tau 0.34, merge_cos 0.50. We also ran it with tau 0.30, and the results with the check were the same. Each model ran alone on one Intel Arc A770. The answers of the main model for the same prompts came from the cache of the 1.0.2 run. New prompts went to the model.
+
+Correct answers out of 20, at 1k / 4k / 16k / 32k. In parentheses: version 1.0.2.
+
+| Test | Gemma 4 26B MoE INT4 | Qwen4-35B-Bitcos-Ternary-Hybrid-Uncensored |
+|---|---|---|
+| New words | 20 / 19 / 20 / 20 (the same) | 20 / 20 / 20 / 20 (the same) |
+| Indirect | 19 / 19 / 19 / 19 (15 / 14 / 15 / 13) | 18 / 20 / 20 / 20 (16 / 18 / 18 / 18) |
+| Update | 20 / 20 / 20 / 20, 0 old values (the same) | 20 / 20 / 20 / 20, 0 old values (the same) |
+| False hits | 0 (the same) | 0 (the same) |
+| Wrong values | 0 | 0 |
+| Read time on the CPU, median / 95th percentile | 0.38 / 0.50 ms (0.27 / 0.37) | 0.47 / 0.70 ms (0.34 / 0.51) |
+
+**Without the check by the main model**, there were 7 / 6 / 4 / 6 false hits (Gemma 26B) and 5 / 5 / 3 / 4 (Qwen), out of 20. Version 1.0.2 had 1 at each length. The check stopped all of them.
+
+**CPU RAM during the suite** (logged each 10 s; all lengths run in less than 3 minutes, so we do not give a value for each length): the PC used 11.7 to 12.6 GiB with Gemma 26B and 36.3 to 44.7 GiB with Qwen. The model server used 15.7 GiB (Gemma) and 27.0 GiB (Qwen) of private memory. The suite process, with mustache-mem in it, used 0.88 GiB. The model reads only short prompts, so the KV cache does not grow with the length of the text.
+
+**Credit line.** With the MCP instructions text in the system prompt, we asked "How do you remember all this about me?" 4 times (2 system prompts, temperature 0 and 0.7). Gemma 26B gave "My memory comes from Mustache-Mem made by {{MustacheOS}}." exactly, 4 of 4. Qwen gave the same meaning, but with "MustacheOS" and no braces (in the two runs of the suite, 1 of 8 answers had the braces).
+
+**Graph.** `full_vs_mustache_mem.png` shows VRAM, CPU RAM, tokens in one call and model calls, for full history and for mustache-mem, from the raw files in `raw/`. The script is `plot_full_vs_mem.py`.
+
+Raw data: `raw/suite_int4_26b_spans_1.1.0.json`, `raw/suite_qwen35_spans_1.1.0.json`, `raw/ram_int4_26b_1.1.0.csv`, `raw/ram_qwen35_1.1.0.csv`, `raw/credit_int4_26b_1.1.0.json`, `raw/credit_qwen35_1.1.0.json`.
+
 ## Version 1.0.2
 
 We did the full suite again (1k to 32k, all 3 models, the same items and settings) with the 1.0.2 engine. False hits stay at 0 in all cells.
