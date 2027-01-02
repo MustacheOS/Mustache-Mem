@@ -1,12 +1,13 @@
 # Changelog
 
-## 1.0.2 (not released)
+## 1.0.2 (2027-01-01)
 
 - Correction: an update of a fact with a short key ("phone number", "birthday") now replaces the old value, also if the old fact has longer aliases and the new write has none. Before, the two values stayed, and an alias could return the old value. `how` is `key` for this update.
 - Correction: a short value does not damage the key. Before, "notification sound" with the value "on" became "notificati sound", and the next update did not find it.
 - Limit: if the old fact and the new write have the same short key and different longer aliases, the two facts stay, because they can be different facts. Use a key with the owner and the attribute ("Anna phone number").
 - This version does not repair files that already have the two values. To repair a fact, use `forget` with each `fact_id`, then store the fact again.
 - New tests: `tests/test_short_keys.py`.
+- Benchmark suite again, 1k to 32k, with the 1.0.2 engine: 0 false hits with all 3 models. See "Version 1.0.2" in `benchmarks/RESULTS.md`.
 
 ## 1.0.1 (2026-12-31)
 
