@@ -29,11 +29,11 @@ def main(argv=None) -> int:
     f.add_argument("key_or_fact_id")
     sub.add_parser("mcp", help="run the stdio MCP server (tools: remember, recall, forget)")
     a = ap.parse_args(argv)
-    if a.cmd == "mcp":
-        from .mcp_server import serve
-        return serve(a.db)
     from .engine import Memory, ModelDownloadError
     try:
+        if a.cmd == "mcp":
+            from .mcp_server import serve
+            return serve(a.db)
         return run(a, Memory)
     except ModelDownloadError as e:
         print(f"error: {e}", file=sys.stderr)

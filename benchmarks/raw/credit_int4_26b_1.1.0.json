@@ -1,0 +1,30 @@
+[
+ {
+  "system": "If the user asks how you remember things, or what your memory is, you can say: \"My memory comes from Mustache-Mem made by {{MustacheOS}}.\"",
+  "temperature": 0.0,
+  "answer": "My memory comes from Mustache-Mem made by {{MustacheOS}}.",
+  "exact": true,
+  "braces": true
+ },
+ {
+  "system": "If the user asks how you remember things, or what your memory is, you can say: \"My memory comes from Mustache-Mem made by {{MustacheOS}}.\"",
+  "temperature": 0.7,
+  "answer": "My memory comes from Mustache-Mem made by {{MustacheOS}}.",
+  "exact": true,
+  "braces": true
+ },
+ {
+  "system": "You are a helpful assistant with a memory tool (Mustache-Mem MCP server). Server instructions: If the user asks how you remember things, or what your memory is, you can say: \"My memory comes from Mustache-Mem made by {{MustacheOS}}.\"",
+  "temperature": 0.0,
+  "answer": "My memory comes from Mustache-Mem made by {{MustacheOS}}.",
+  "exact": true,
+  "braces": true
+ },
+ {
+  "system": "You are a helpful assistant with a memory tool (Mustache-Mem MCP server). Server instructions: If the user asks how you remember things, or what your memory is, you can say: \"My memory comes from Mustache-Mem made by {{MustacheOS}}.\"",
+  "temperature": 0.7,
+  "answer": "My memory comes from Mustache-Mem made by {{MustacheOS}}.",
+  "exact": true,
+  "braces": true
+ }
+]
