@@ -102,14 +102,14 @@ mustache-mem:
 | Tokens | Pieces written | Correct | Check time | Peak VRAM (write / check) | Server RAM, private | Memory process RAM | PC RAM in use (write / check) | Write, one time |
 |---|---|---|---|---|---|---|---|---|
 | 524k | 4,762 | yes | 0.5 s | 14.67 / 14.20 GiB | 16.7 GiB | 0.87 GiB | 28.0 / 14.8 GiB | 32 min |
-| 950k | 8,187 | yes | 0.5 s | 14.82 / 14.24 GiB | 16.6 GiB | 0.90 GiB | 28.5 / 14.8 GiB | 23 min |
+| 950k | 8,187 | yes | 0.5 s | 14.82 / 14.24 GiB | 16.6 GiB | 0.90 GiB | 28.5 / 14.8 GiB | 23 min (see the note), about 55 min without the cache |
 
 - With full history, the limit on one card is between 94k and 98k tokens. VRAM stays at about 15.8 GiB, and the rest goes into CPU RAM. At 94k, only about 0.2 GiB of PC RAM was free. At 98k, the GPU could not allocate one buffer of 4.4 GB during the prompt pass.
 - The KV cache was int4 (u4). This is the smallest KV precision of OpenVINO. We did not run an int8 KV cache, because it needs 2 times more memory than int4.
 - The memory process (the SQLite file, blink-8M and Python) used less than 1 GiB at 950k tokens.
 - The RAM peak during the write came from the model server, not from mustache-mem. The server keeps a CPU copy of the model (16.7 GiB private), and its working set increased to 15 GiB while it answered the write calls.
-- The server loads the model with `VLMPipeline`, so the vision part of the model (the 574 MB vision encoder) was also loaded. All the prompts were text only.
-- The write at 950k took less time than at 524k, because the main model had already answered some of the same prompts (a cache).
+- The server loads the model with `VLMPipeline`, so the vision part of the model (the 574 MB vision encoder, 5,846 operations) was also loaded. All the prompts in these tests were text only. To show that the vision part is real and connected, we sent one test image (a yellow circle on a red and blue background) to the same model folder on the same card. The model answered: "a yellow circle centered on a background divided vertically into red and blue halves" (4.4 s). Without the image, it asked for the image.
+- The model, the server, blink-8M and SQLite were all real. No stub was used. The script keeps a cache of the answers of the main model (the same prompt at temperature 0 gives the same answer), and sends only new prompts to the model. The full-history calls and the final checks did not use the cache. At 950k, the first part of the text was the same as at 524k, so those write answers came from the cache. Thus the 23 min write at 950k is too low. At about 0.4 s for each piece, the real write is about 55 min.
 - The 262k run did not start, because a log file was locked. The two longer runs show that the values do not increase with the length.
 
 Raw data: `raw/ram_int4_*.json`.
